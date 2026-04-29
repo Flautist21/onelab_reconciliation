@@ -1,0 +1,31 @@
+Payments Reconciliation Test Cases and Assumptions
+
+1) Dec31 Settlement Lag
+- Assumption: Exactly one Dec 31, 2024 transaction settles in Jan 2025.
+- Expected: gap type dec31_settlement_lag has 1 row.
+- Expected transaction_id: txn_0248.
+
+2) Rounding Precision Drift
+- Assumption: Exactly 50 transactions have 3-decimal amounts in transactions.csv.
+- Settlements round those to 2 decimals.
+- Expected: gap type rounding_precision_drift has 50 rows.
+- Expected: aggregate_gap is non-zero.
+
+3) Duplicate Settlement transaction_id
+- Assumption: One transaction_id is duplicated in settlements.csv.
+- Expected: gap type duplicate_settlement_transaction_id has 2 rows.
+- Expected duplicated key: txn_0007.
+
+4) Orphan Refund
+- Assumption: One refund references a non-existent original_transaction_id.
+- Expected: gap type orphan_refund has 1 row.
+- Expected missing original_transaction_id: txn_9999.
+
+5) Clean Data Sanity Case
+- Build temporary cleaned datasets by removing all four anomalies:
+  - Move txn_0248 settlement to Dec 31, 2024
+  - Round transaction amounts to 2 decimals
+  - Remove duplicate settlement row set_9998
+  - Link orphan refund txn_0249 to existing txn_0001
+- Expected: all gap DataFrames are empty.
+- Expected: gap report is empty.

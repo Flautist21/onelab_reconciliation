@@ -1,0 +1,6 @@
+gap_type,reference_id,description,amount_impact
+dec31_settlement_lag,txn_0248,December 31 transaction settled in January 2025,0.0
+rounding_precision_drift,50_three_decimal_transactions,Transactions have 3-decimal precision while settlements are rounded to 2 decimals,-0.07
+duplicate_settlement_transaction_id,txn_0007,Duplicate settlement row: set_0007,223.58
+duplicate_settlement_transaction_id,txn_0007,Duplicate settlement row: set_9998,223.58
+orphan_refund,txn_0249,Refund references missing original transaction: txn_9999,-35.0
